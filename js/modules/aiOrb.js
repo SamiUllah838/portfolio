@@ -116,16 +116,15 @@ export function initAiOrb() {
 
     const thinking = appendMsg('Thinking...', 'bot');
     try {
-      const res = await fetch('/api/chat', {
+      const res = await fetch('/.netlify/functions/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: question })
       });
-      if (!res.ok) throw new Error('API unavailable');
       const data = await res.json();
-      thinking.textContent = data.reply || 'No response received.';
-    } catch {
-      thinking.textContent = `To answer general questions like "${question}", deploy this folder to Vercel and add your free GEMINI_API_KEY in Vercel Environment Variables!`;
+      thinking.textContent = data.reply || `Server returned status ${res.status}`;
+    } catch (err) {
+      thinking.textContent = `Connection issue: ${err.message}`;
     }
   };
 
@@ -146,3 +145,4 @@ export function initAiOrb() {
     handleAsk(val);
   });
 }
+

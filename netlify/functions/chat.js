@@ -10,19 +10,21 @@ export default async (req) => {
     return Response.json({ reply: 'Server missing GEMINI_API_KEY.' }, { status: 500 });
   }
 
-  const systemPrompt = `You are the portfolio AI assistant for Sami Ullah (BSCS student at UET Peshawar, former STEM Educator at MIMS School & College System, creator of the Flight Booking System at https://samiullah838.github.io/flight-booking/, and developer of a 2D isometric Godot game). Answer questions about Sami accurately and also helpfully answer general programming, science, or tech questions concisely.`;
+  const systemPrompt = `You are the portfolio AI assistant for Sami Ullah (BSCS student at UET Peshawar, former STEM Educator at MIMS School & College System, creator of the Flight Booking System, and developer of a 2D isometric Godot game). Answer questions about Sami accurately and also helpfully answer general programming, science, or tech questions concisely.`;
+
+  const endpoint =
+    'https://googleapis.com' +
+    '/v1beta/models/gemini-2.5-flash:generateContent?key=' +
+    apiKey;
 
   try {
-    const response = await fetch(
-      `https://googleapis.com{apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: `${systemPrompt}\n\nUser: ${message}` }] }]
-        })
-      }
-    );
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: `${systemPrompt}\n\nUser: ${message}` }] }]
+      })
+    });
 
     const data = await response.json();
 
