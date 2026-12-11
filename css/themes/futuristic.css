@@ -1,0 +1,182 @@
+/* 1. Cyber Neon (Default Futuristic) */
+[data-theme="cyber-neon"] {
+  --bg-primary: #07090e;
+  --bg-secondary: #0f1420;
+  --bg-card: rgba(15, 20, 32, 0.78);
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-primary: #00f5d4;
+  --accent-secondary: #7b2cbf;
+  --accent-text-on: #041014;
+  --border-color: rgba(0, 245, 212, 0.3);
+  --win-header-bg: linear-gradient(90deg, #0b132b, #1c2541);
+  --win-header-text: #00f5d4;
+}
+
+/* 2. Obsidian Gold (Luxury & Elegant) */
+[data-theme="obsidian-gold"] {
+  --bg-primary: #09090b;
+  --bg-secondary: #141417;
+  --bg-card: rgba(20, 20, 23, 0.85);
+  --text-primary: #fafafa;
+  --text-muted: #a1a1aa;
+  --accent-primary: #d4af37;
+  --accent-secondary: #f3e5ab;
+  --accent-text-on: #09090b;
+  --border-color: rgba(212, 175, 55, 0.35);
+  --win-header-bg: linear-gradient(90deg, #18181b, #27272a);
+  --win-header-text: #d4af37;
+}
+
+/* 3. Matrix Terminal (Hacker Green) */
+[data-theme="matrix-terminal"] {
+  --bg-primary: #020802;
+  --bg-secondary: #071407;
+  --bg-card: rgba(5, 18, 5, 0.88);
+  --text-primary: #d1fae5;
+  --text-muted: #4ade80;
+  --accent-primary: #00ff41;
+  --accent-secondary: #008f11;
+  --accent-text-on: #020802;
+  --border-color: rgba(0, 255, 65, 0.35);
+  --font-sans: 'JetBrains Mono', Consolas, monospace;
+  --win-header-bg: #052e16;
+  --win-header-text: #00ff41;
+}
+
+/* 4. Solar Flare (Crimson & Amber) */
+[data-theme="solar-flare"] {
+  --bg-primary: #0f0707;
+  --bg-secondary: #1c0d0d;
+  --bg-card: rgba(28, 13, 13, 0.82);
+  --text-primary: #fff1f2;
+  --text-muted: #fda4af;
+  --accent-primary: #f97316;
+  --accent-secondary: #e11d48;
+  --accent-text-on: #0f0707;
+  --border-color: rgba(249, 115, 22, 0.35);
+  --win-header-bg: linear-gradient(90deg, #4c0519, #7c2d12);
+  --win-header-text: #fdba74;
+}
+
+/* 5. Arctic Glass (Crisp Clean Light Mode) */
+[data-theme="arctic-glass"] {
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --accent-primary: #0284c7;
+  --accent-secondary: #38bdf8;
+  --accent-text-on: #ffffff;
+  --border-color: rgba(2, 132, 199, 0.25);
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --win-header-bg: linear-gradient(90deg, #e0f2fe, #bae6fd);
+  --win-header-text: #0369a1;
+}
+
+/* 6. Synthwave 84 (Retro-Future Outrun) */
+[data-theme="synthwave-84"] {
+  --bg-primary: #13091f;
+  --bg-secondary: #1f1033;
+  --bg-card: rgba(31, 16, 51, 0.82);
+  --text-primary: #fdf4ff;
+  --text-muted: #e879f9;
+  --accent-primary: #ff2a85;
+  --accent-secondary: #00e5ff;
+  --accent-text-on: #ffffff;
+  --border-color: rgba(255, 42, 133, 0.35);
+  --win-header-bg: linear-gradient(90deg, #4a044e, #701a75);
+  --win-header-text: #00e5ff;
+}
+
+/* 7. Emerald Void (Dark Forest & Mint) */
+[data-theme="emerald-void"] {
+  --bg-primary: #040d0a;
+  --bg-secondary: #0a1c16;
+  --bg-card: rgba(10, 28, 22, 0.82);
+  --text-primary: #ecfdf5;
+  --text-muted: #6ee7b7;
+  --accent-primary: #10b981;
+  --accent-secondary: #34d399;
+  --accent-text-on: #040d0a;
+  --border-color: rgba(16, 185, 129, 0.32);
+  --win-header-bg: linear-gradient(90deg, #064e3b, #065f46);
+  --win-header-text: #a7f3d0;
+}
+
+/* 8. Royal Velvet (Midnight Indigo & Rose Gold) */
+[data-theme="royal-velvet"] {
+  --bg-primary: #0b091a;
+  --bg-secondary: #15122e;
+  --bg-card: rgba(21, 18, 46, 0.84);
+  --text-primary: #f5f3ff;
+  --text-muted: #c4b5fd;
+  --accent-primary: #f472b6;
+  --accent-secondary: #818cf8;
+  --accent-text-on: #0b091a;
+  --border-color: rgba(244, 114, 182, 0.32);
+  --win-header-bg: linear-gradient(90deg, #1e1b4b, #312e81);
+  --win-header-text: #fbcfe8;
+}
+
+/* 9. Nordic Slate (Cool Slate & Frost Teal) */
+[data-theme="nordic-slate"] {
+  --bg-primary: #111827;
+  --bg-secondary: #1f2937;
+  --bg-card: rgba(31, 41, 55, 0.85);
+  --text-primary: #f9fafb;
+  --text-muted: #9ca3af;
+  --accent-primary: #2dd4bf;
+  --accent-secondary: #60a5fa;
+  --accent-text-on: #111827;
+  --border-color: rgba(45, 212, 191, 0.28);
+  --win-header-bg: #374151;
+  --win-header-text: #5eead4;
+}
+
+/* 10. Titanium Mono (Pure Monochrome) */
+[data-theme="titanium-mono"] {
+  --bg-primary: #000000;
+  --bg-secondary: #121212;
+  --bg-card: rgba(18, 18, 18, 0.9);
+  --text-primary: #ffffff;
+  --text-muted: #a3a3a3;
+  --accent-primary: #ffffff;
+  --accent-secondary: #737373;
+  --accent-text-on: #000000;
+  --border-color: rgba(255, 255, 255, 0.35);
+  --win-header-bg: #262626;
+  --win-header-text: #ffffff;
+}
+
+/* 11. Deep Space (Nebula Violet & Starlight) */
+[data-theme="deep-space"] {
+  --bg-primary: #050510;
+  --bg-secondary: #0d0d24;
+  --bg-card: rgba(13, 13, 36, 0.82);
+  --text-primary: #eef2ff;
+  --text-muted: #a5b4fc;
+  --accent-primary: #6366f1;
+  --accent-secondary: #38bdf8;
+  --accent-text-on: #ffffff;
+  --border-color: rgba(99, 102, 241, 0.35);
+  --win-header-bg: linear-gradient(90deg, #1e1b4b, #172554);
+  --win-header-text: #c7d2fe;
+}
+
+/* 12. Paper Minimal (Warm Ivory Editorial Light Mode) */
+[data-theme="paper-minimal"] {
+  --bg-primary: #faf8f5;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --text-primary: #1c1917;
+  --text-muted: #57534e;
+  --accent-primary: #c2410c;
+  --accent-secondary: #ea580c;
+  --accent-text-on: #ffffff;
+  --border-color: #e7e5e4;
+  --shadow-card: 0 4px 16px rgba(28, 25, 23, 0.06);
+  --win-header-bg: #f5f5f4;
+  --win-header-text: #1c1917;
+}

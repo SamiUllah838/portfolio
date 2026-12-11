@@ -1,0 +1,191 @@
+import { PROFILE } from './data/profileData.js';
+import { initThemeEngine } from './modules/themeEngine.js';
+import { initAiOrb } from './modules/aiOrb.js';
+import { initCommandPalette, initTerminal } from './modules/commandPalette.js';
+import { initProjectGallery } from './modules/projectGallery.js';
+import { initGithubStats } from './modules/githubStats.js';
+import { initUiEffects, showToast } from './modules/uiEffects.js';
+
+function renderProfileSections() {
+  // Hero Socials & ID Card
+  const socialBar = document.getElementById('hero-socials');
+  PROFILE.socials.forEach(s => {
+    const a = document.createElement('a');
+    a.href = s.url;
+    a.target = '_blank';
+    a.className = 'pill-tag';
+    a.style.textDecoration = 'none';
+    a.textContent = `↗ ${s.label}`;
+    socialBar.appendChild(a);
+  });
+
+  const idCard = document.getElementById('id-card-content');
+  PROFILE.idCard.forEach(item => {
+    idCard.innerHTML += `<div><span style="color:var(--accent-primary)">${item.key}:</span> ${item.val}</div>`;
+  });
+
+  // Copy Email Button
+  document.getElementById('copy-email-hero')?.addEventListener('click', () => {
+    navigator.clipboard?.writeText(PROFILE.email);
+    showToast(`Copied: ${PROFILE.email}`);
+  });
+
+  // Bio Tabs
+  const bioContent = document.getElementById('bio-tab-content');
+  bioContent.textContent = PROFILE.bioTabs.story;
+  document.querySelectorAll('#bio-tabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#bio-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      bioContent.textContent = PROFILE.bioTabs[btn.dataset.tab] || '';
+    });
+  });
+
+  // KPIs & System Specs
+  const kpiBox = document.getElementById('kpi-counters');
+  PROFILE.kpis.forEach(k => {
+    kpiBox.innerHTML += `<div class="kpi-card"><div class="kpi-num">${k.target}${k.suffix}</div><div style="font-size:0.8rem;color:var(--text-muted)">${k.label}</div></div>`;
+  });
+
+  const specsBox = document.getElementById('bento-highlights');
+  PROFILE.specs.forEach(sp => {
+    specsBox.innerHTML += `<p style="font-size:0.86rem;margin-bottom:0.4rem;"><strong>${sp.label}:</strong> ${sp.value}</p>`;
+  });
+
+  // Principles & Spoken Languages
+  const prinBox = document.getElementById('core-principles');
+  PROFILE.principles.forEach(p => {
+    prinBox.innerHTML += `<div class="window-box"><div class="window-header"><span>principle.cfg</span></div><div class="window-body"><h4>${p.title}</h4><p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.3rem;">${p.desc}</p></div></div>`;
+  });
+
+  const langBox = document.getElementById('spoken-languages');
+  PROFILE.spokenLanguages.forEach(l => (langBox.innerHTML += `<span class="pill-tag">${l}</span>`));
+
+  // Skills Matrix (Including Godot Engine) & Orbit
+  const allSkills = [...PROFILE.skills, { name: 'Godot & GDScript', cat: 'languages', level: 84 }];
+  const skillsGrid = document.getElementById('skills-grid');
+  const orbitBox = document.getElementById('tech-orbit');
+
+  const renderSkills = (cat = 'all') => {
+    skillsGrid.innerHTML = '';
+    allSkills
+      .filter(s => cat === 'all' || s.cat === cat)
+      .forEach(s => {
+        skillsGrid.innerHTML += `
+          <div class="skill-card">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:700;">
+              <span>${s.name}</span><span style="color:var(--accent-primary)">${s.level}%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:${s.level}%"></div></div>
+          </div>`;
+      });
+  };
+  renderSkills();
+
+  allSkills.forEach(s => (orbitBox.innerHTML += `<span class="pill-tag">${s.name}</span>`));
+  PROFILE.softSkills.forEach(ss => (document.getElementById('soft-skills').innerHTML += `<span class="pill-tag">✦ ${ss}</span>`));
+
+  document.querySelectorAll('#skill-filters .filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#skill-filters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSkills(btn.dataset.cat);
+    });
+  });
+}
+function renderExperienceAndContact() {
+  // Timeline
+  const timelineBox = document.getElementById('timeline-list');
+  PROFILE.timeline.forEach(item => {
+    timelineBox.innerHTML += `
+      <div style="border-left:2px solid var(--accent-primary);padding-left:1rem;margin-bottom:1.1rem;">
+        <span class="badge">${item.year}</span>
+        <h4 style="margin:0.35rem 0 0.2rem;">${item.title}</h4>
+        <small style="color:var(--accent-primary);">${item.place}</small>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.25rem;">${item.desc}</p>
+      </div>`;
+  });
+
+  // Coursework & Certs
+  const cwBox = document.getElementById('coursework-accordion');
+  PROFILE.coursework.forEach(c => {
+    cwBox.innerHTML += `<details style="margin-bottom:0.65rem;"><summary style="cursor:pointer;font-weight:600;font-size:0.88rem;">${c.title}</summary><p style="font-size:0.83rem;color:var(--text-muted);margin-top:0.3rem;">${c.detail}</p></details>`;
+  });
+
+  // Services & Workflow
+  const srvBox = document.getElementById('services-grid');
+  PROFILE.services.forEach(s => {
+    srvBox.innerHTML += `<div class="window-box"><div class="window-header"><span>service.dll</span></div><div class="window-body"><h4>${s.title}</h4><p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.3rem;">${s.desc}</p></div></div>`;
+  });
+
+  const wfBox = document.getElementById('workflow-stepper');
+  PROFILE.workflow.forEach(step => (wfBox.innerHTML += `<span class="pill-tag">${step}</span>`));
+
+  // Testimonials & FAQ
+  const testBox = document.getElementById('testimonials-box');
+  PROFILE.testimonials.forEach(t => {
+    testBox.innerHTML += `<blockquote style="border-left:2px solid var(--accent-primary);padding-left:0.75rem;margin-bottom:0.85rem;font-size:0.86rem;">"${t.quote}"<br><strong style="color:var(--accent-primary);">— ${t.author}</strong></blockquote>`;
+  });
+
+  const faqBox = document.getElementById('faq-accordion');
+  PROFILE.faqs.forEach(f => {
+    faqBox.innerHTML += `<details style="margin-bottom:0.65rem;"><summary style="cursor:pointer;font-weight:600;font-size:0.88rem;">${f.q}</summary><p style="font-size:0.83rem;color:var(--text-muted);margin-top:0.3rem;">${f.a}</p></details>`;
+  });
+
+  // Scope Estimator Calculator (Module 45)
+  const estBox = document.getElementById('scope-estimator');
+  estBox.innerHTML = `
+    <label style="display:block;font-size:0.85rem;margin-bottom:0.4rem;">Project Type:</label>
+    <select id="est-type" style="width:100%;padding:0.5rem;background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border-color);border-radius:4px;margin-bottom:0.75rem;">
+      <option value="1">Landing Page / Portfolio (~1 Week)</option>
+      <option value="2">Full-Stack Web App + Supabase (~2-3 Weeks)</option>
+      <option value="3">2D Godot Prototype / C++ Tool (~2-4 Weeks)</option>
+    </select>
+    <p id="est-result" style="font-family:var(--font-mono);color:var(--accent-primary);font-size:0.88rem;">Estimated Timeline: ~1 Week | Modular Delivery</p>
+  `;
+  document.getElementById('est-type')?.addEventListener('change', (e) => {
+    const labels = {
+      '1': 'Estimated Timeline: ~1 Week | Responsive UI + Theme Engine',
+      '2': 'Estimated Timeline: 2–3 Weeks | Auth, Database & RLS Security',
+      '3': 'Estimated Timeline: 2–4 Weeks | Core Gameplay / Logic Loop'
+    };
+    document.getElementById('est-result').textContent = labels[e.target.value];
+  });
+
+  // Contact Info & Form
+  document.getElementById('contact-info-box').innerHTML = `
+    <p style="margin-bottom:0.6rem;"><strong>Location:</strong> ${PROFILE.location}</p>
+    <p style="margin-bottom:0.6rem;"><strong>Email:</strong> ${PROFILE.email}</p>
+    <p style="margin-bottom:1rem;"><strong>Status:</strong> ${PROFILE.availability}</p>
+    <button id="copy-email-btn" class="btn-outline">Copy Email Address</button>
+  `;
+  document.getElementById('copy-email-btn')?.addEventListener('click', () => {
+    navigator.clipboard?.writeText(PROFILE.email);
+    showToast(`Copied: ${PROFILE.email}`);
+  });
+
+  document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('form-status').textContent = '✓ Message transmitted! Sami will respond shortly.';
+    showToast('Message sent!');
+    e.target.reset();
+  });
+
+  // Mobile Nav Toggle
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+    document.getElementById('nav-links')?.classList.toggle('open');
+  });
+}
+
+// Master Boot Sequence
+document.addEventListener('DOMContentLoaded', () => {
+  initThemeEngine();
+  renderProfileSections();
+  renderExperienceAndContact();
+  initProjectGallery();
+  initCommandPalette();
+  initTerminal();
+  initAiOrb();
+  initGithubStats();
+  initUiEffects();
+});

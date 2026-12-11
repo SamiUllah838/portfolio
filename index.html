@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyber-neon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sami Ullah | Futuristic & Retro OS Portfolio</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/themes/futuristic.css" />
+  <link rel="stylesheet" href="css/themes/retro-os.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/ai-assistant.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Module 4 & 5 & 6: Scroll Bar, Custom Cursor & Ambient Canvas -->
+  <div id="scroll-progress"></div>
+  <div id="custom-cursor"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Module 1: Glassmorphic / OS-Adaptive Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="os-dot"></span>
+      <span id="brand-name">SAMI.OS</span>
+    </div>
+    <nav class="nav-links" id="nav-links">
+      <a href="#hero" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Timeline</a>
+      <a href="#lab">Terminal</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="cmd-trigger" class="btn-outline" title="Command Palette">⌘K</button>
+      <button id="theme-drawer-btn" class="btn-primary">Themes (15)</button>
+      <button id="mobile-menu-btn" class="mobile-only">☰</button>
+    </div>
+  </header>
+
+  <!-- Module 2: 15-Theme Switcher Drawer -->
+  <aside id="theme-drawer" class="theme-drawer hidden">
+    <div class="window-header">
+      <span>Display Properties — 15 Themes</span>
+      <button id="close-theme-drawer" class="win-close">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-label">Retro Operating Systems</p>
+      <div id="retro-theme-grid" class="theme-grid"></div>
+      <p class="drawer-label">Futuristic & Elegant</p>
+      <div id="modern-theme-grid" class="theme-grid"></div>
+    </div>
+  </aside>
+
+  <!-- Module 3: Command Palette (Ctrl + K) -->
+  <div id="cmd-modal" class="modal-backdrop hidden">
+    <div class="window-box cmd-box">
+      <div class="window-header">
+        <span>System Command Palette</span>
+        <button id="close-cmd" class="win-close">✕</button>
+      </div>
+      <input type="text" id="cmd-input" placeholder="Type a command, section, or theme name..." />
+      <ul id="cmd-results"></ul>
+    </div>
+  </div>
+
+  <main>
+    
+    <section id="hero" class="section hero-section">
+      <div class="hero-content">
+        <div class="status-badge"><span class="pulse-dot"></span> <span id="availability-text">Open to Internships & Freelance</span></div>
+        <h1 class="hero-title">Hi, I'm <span class="accent-text">Sami Ullah</span></h1>
+        <h2 class="hero-subtitle">&gt; <span id="typing-role"></span><span class="cursor-blink">_</span></h2>
+        <p class="hero-desc" id="hero-bio">Building full-stack web applications, C++ logic engines, and interactive digital experiences.</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary">Explore Projects</a>
+          <a href="assets/resume.pdf" target="_blank" class="btn-outline">Preview CV</a>
+          <button id="copy-email-hero" class="btn-ghost">Copy Email</button>
+        </div>
+        <div class="social-bar" id="hero-socials"></div>
+      </div>
+      <div class="hero-card-wrapper">
+        <div class="window-box tilt-card" id="hero-id-card">
+          <div class="window-header">
+            <span>user_profile.exe</span>
+            <span class="win-controls">_ □ ✕</span>
+          </div>
+          <div class="id-card-body" id="id-card-content"></div>
+        </div>
+      </div>
+    </section>
+    <!-- ZONE C: About & Core Metrics (Modules 15–20) -->
+    <section id="about" class="section">
+      <h2 class="section-title">01 // System Profile & Metrics</h2>
+      <div class="about-grid">
+        <div class="window-box">
+          <div class="window-header"><span>about_me.txt</span><span class="win-controls">_ □ ✕</span></div>
+          <div class="tab-bar" id="bio-tabs">
+            <button class="tab-btn active" data-tab="story">Story</button>
+            <button class="tab-btn" data-tab="philosophy">Philosophy</button>
+            <button class="tab-btn" data-tab="academic">Academic</button>
+          </div>
+          <div class="window-body" id="bio-tab-content"></div>
+          <div class="learning-ticker">
+            <span class="badge">Currently Learning:</span>
+            <span id="learning-text">Full-Stack Architecture, Supabase RLS & Algorithms</span>
+          </div>
+        </div>
+        <div class="bento-stats-col">
+          <div class="kpi-grid" id="kpi-counters"></div>
+          <div class="window-box">
+            <div class="window-header"><span>system_specs.sys</span></div>
+            <div class="window-body bento-highlights" id="bento-highlights"></div>
+          </div>
+        </div>
+      </div>
+      <div class="principles-grid" id="core-principles"></div>
+      <div class="languages-bar" id="spoken-languages"></div>
+    </section>
+
+    <!-- ZONE D: Skills & Tech Stack Matrix (Modules 21–27) -->
+    <section id="skills" class="section">
+      <h2 class="section-title">02 // Technical Arsenal</h2>
+      <div class="filter-bar" id="skill-filters">
+        <button class="filter-btn active" data-cat="all">All Modules</button>
+        <button class="filter-btn" data-cat="frontend">Frontend</button>
+        <button class="filter-btn" data-cat="backend">Backend & DB</button>
+        <button class="filter-btn" data-cat="languages">Languages</button>
+        <button class="filter-btn" data-cat="tools">Tools & Workflow</button>
+      </div>
+      <div class="skills-layout">
+        <div class="skills-grid" id="skills-grid"></div>
+        <div class="window-box orbit-box">
+          <div class="window-header"><span>tech_constellation.view</span></div>
+          <div class="orbit-container" id="tech-orbit"></div>
+        </div>
+      </div>
+      <div class="soft-skills-bar" id="soft-skills"></div>
+    </section>
+
+    <!-- ZONE E: Projects Showcase & Case Studies (Modules 28–35) -->
+      <!--  ///////////////////////////////////// -->
+          <div class="project-controls">
+        <div class="filter-bar" id="project-filters">
+          <button class="filter-btn active" data-pcat="all">All</button>
+          <button class="filter-btn" data-pcat="fullstack">Full-Stack</button>
+          <button class="filter-btn" data-pcat="web">Web Apps</button>
+          <button class="filter-btn" data-pcat="gamedev">Godot / Games</button>
+          <button class="filter-btn" data-pcat="systems">C++ & Logic</button>
+        </div>
+        <input type="text" id="project-search" class="search-input" placeholder="Search projects or tech tags..." />
+      </div>
+
+      <!--  ///////////////////////////////////// -->
+    <section id="projects" class="section">
+      <h2 class="section-title">03 // Deployed Builds & Labs</h2>
+      <div class="project-controls">
+        <div class="filter-bar" id="project-filters">
+          <button class="filter-btn active" data-pcat="all">All</button>
+          <button class="filter-btn" data-pcat="fullstack">Full-Stack</button>
+          <button class="filter-btn" data-pcat="web">Web Apps</button>
+          <button class="filter-btn" data-pcat="systems">C++ & Logic</button>
+        </div>
+        <input type="text" id="project-search" class="search-input" placeholder="Search projects or tech tags..." />
+      </div>
+      <div id="featured-project" class="featured-slot"></div>
+      <div class="projects-grid" id="projects-grid"></div>
+      <h3 class="subsection-title">Lab Experiments & In-Progress</h3>
+      <div class="lab-mini-grid" id="lab-experiments"></div>
+    </section>
+
+    <!-- ZONE F: Experience, Education & Proof (Modules 36–43) -->
+    <section id="experience" class="section">
+      <h2 class="section-title">04 // Execution Log & Credentials</h2>
+      <div class="exp-grid">
+        <div class="window-box">
+          <div class="window-header"><span>timeline.log</span></div>
+          <div class="window-body timeline-list" id="timeline-list"></div>
+        </div>
+        <div class="exp-side">
+          <div class="window-box">
+            <div class="window-header"><span>coursework_and_certs.db</span></div>
+            <div class="window-body" id="coursework-accordion"></div>
+          </div>
+          <div class="window-box">
+            <div class="window-header"><span>github_telemetry.api</span></div>
+            <div class="window-body" id="github-stats">Loading GitHub stats...</div>
+          </div>
+        </div>
+      </div>
+      <div class="services-grid" id="services-grid"></div>
+      <div class="workflow-bar" id="workflow-stepper"></div>
+      <div class="proof-grid">
+        <div class="window-box">
+          <div class="window-header"><span>peer_endorsements.msg</span></div>
+          <div class="window-body" id="testimonials-box"></div>
+        </div>
+        <div class="window-box">
+          <div class="window-header"><span>faq.hlp</span></div>
+          <div class="window-body" id="faq-accordion"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONE G: Interactive CLI, Scope Estimator & Contact (Modules 44–50) -->
+    <section id="lab" class="section">
+      <h2 class="section-title">05 // Interactive Terminal & Estimator</h2>
+      <div class="lab-grid">
+        <div class="window-box terminal-window">
+          <div class="window-header"><span>sami_cli.exe — Type 'help'</span></div>
+          <div class="terminal-output" id="terminal-output"></div>
+          <div class="terminal-input-row">
+            <span class="prompt">guest@sami-os:~$</span>
+            <input type="text" id="terminal-input" autocomplete="off" placeholder="help, about, projects, theme xp, clear..." />
+          </div>
+        </div>
+        <div class="window-box">
+          <div class="window-header"><span>project_scope_estimator.calc</span></div>
+          <div class="window-body" id="scope-estimator"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2 class="section-title">06 // Establish Connection</h2>
+      <div class="contact-grid">
+        <form id="contact-form" class="window-box">
+          <div class="window-header"><span>send_message.exe</span></div>
+          <div class="window-body form-stack">
+            <input type="text" id="contact-name" placeholder="Your Name" required />
+            <input type="email" id="contact-email" placeholder="Your Email" required />
+            <textarea id="contact-msg" rows="4" placeholder="Project details or message..." required></textarea>
+            <button type="submit" class="btn-primary">Transmit Message</button>
+            <p id="form-status" class="form-status"></p>
+          </div>
+        </form>
+        <div class="window-box">
+          <div class="window-header"><span>direct_channels.inf</span></div>
+          <div class="window-body" id="contact-info-box"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Module 50: Multi-Column Footer + Diagnostics Trigger -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div><strong>SAMI.OS</strong><p>Engineered with modular architecture.</p></div>
+      <div id="footer-clock">Local Time: --:--</div>
+      <div class="footer-actions">
+        <button id="diag-btn" class="btn-outline">System Diagnostics</button>
+        <button id="back-to-top" class="btn-primary">↑ Top (<span id="scroll-pct">0%</span>)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Modal & Diagnostics Modal -->
+  <div id="project-modal" class="modal-backdrop hidden"><div class="window-box modal-lg" id="project-modal-body"></div></div>
+  <div id="diag-modal" class="modal-backdrop hidden"><div class="window-box" id="diag-modal-body"></div></div>
+
+  <!-- FLOATING DRAGGABLE ASSISTIVETOUCH AI ORB -->
+  <div id="ai-orb" class="ai-orb" title="Ask Sami's AI Assistant"><span>AI</span></div>
+  <div id="ai-chat-window" class="window-box ai-chat-window hidden">
+    <div class="window-header">
+      <span>Sami AI Assistant v1.0</span>
+      <button id="close-ai-chat" class="win-close">✕</button>
+    </div>
+    <div class="ai-messages" id="ai-messages"></div>
+    <div class="ai-quick-chips" id="ai-quick-chips"></div>
+    <form id="ai-form" class="ai-input-row">
+      <input type="text" id="ai-input" placeholder="Ask about Sami or anything else..." autocomplete="off" />
+      <button type="submit" class="btn-primary">Send</button>
+    </form>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
