@@ -14,7 +14,7 @@ export default async (req) => {
 
   try {
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      `https://googleapis.com{apiKey}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -25,9 +25,15 @@ export default async (req) => {
     );
 
     const data = await response.json();
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Could not generate a reply.';
+
+    if (!response.ok) {
+      const errMsg = data?.error?.message || `HTTP ${response.status}`;
+      return Response.json({ reply: `Gemini API Error: ${errMsg}` });
+    }
+
+    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No text returned.';
     return Response.json({ reply });
-  } catch {
-    return Response.json({ reply: 'Error connecting to AI service.' }, { status: 500 });
+  } catch (err) {
+    return Response.json({ reply: `Network Error: ${err.message}` }, { status: 500 });
   }
 };
