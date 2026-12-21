@@ -7,12 +7,14 @@
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/themes/futuristic.css" />
   <link rel="stylesheet" href="css/themes/retro-os.css" />
+  <link rel="stylesheet" href="css/themes/minimal-dev.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/ai-assistant.css" />
   <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/modules-extra.css" />
 </head>
 <body>
-  <!-- Module 4 & 5 & 6: Scroll Bar, Custom Cursor & Ambient Canvas -->
+  <!-- Scroll Bar, Custom Cursor & Ambient Canvas -->
   <div id="scroll-progress"></div>
   <div id="custom-cursor"></div>
   <canvas id="bg-canvas"></canvas>
@@ -28,29 +30,28 @@
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
-      <a href="#experience">Timeline</a>
+      <a href="#studio">Studio</a>
+      <a href="#arcade">Arcade</a>
       <a href="#lab">Terminal</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
       <button id="cmd-trigger" class="btn-outline" title="Command Palette">⌘K</button>
-      <button id="theme-drawer-btn" class="btn-primary">Themes (15)</button>
-      <button id="mobile-menu-btn" class="mobile-only">☰</button>
+      <button id="theme-drawer-btn" class="btn-primary">Themes (29)</button>
+      <button id="mobile-menu-btn" class="mobile-only" aria-label="Toggle navigation">☰</button>
     </div>
   </header>
 
-  <!-- Module 2: 15-Theme Switcher Drawer -->
+  <!-- Module 2: Categorized 29-Theme Switcher Drawer -->
   <aside id="theme-drawer" class="theme-drawer hidden">
     <div class="window-header">
-      <span>Display Properties — 15 Themes</span>
+      <span id="theme-drawer-title">Display Properties — 29 Themes</span>
       <button id="close-theme-drawer" class="win-close">✕</button>
     </div>
-    <div class="drawer-body">
-      <p class="drawer-label">Retro Operating Systems</p>
-      <div id="retro-theme-grid" class="theme-grid"></div>
-      <p class="drawer-label">Futuristic & Elegant</p>
-      <div id="modern-theme-grid" class="theme-grid"></div>
+    <div class="theme-search-wrap">
+      <input type="text" id="theme-search" class="search-input" placeholder="Search themes (vista, dracula, sepia...)" />
     </div>
+    <div class="drawer-body" id="theme-drawer-body"></div>
   </aside>
 
   <!-- Module 3: Command Palette (Ctrl + K) -->
@@ -60,13 +61,12 @@
         <span>System Command Palette</span>
         <button id="close-cmd" class="win-close">✕</button>
       </div>
-      <input type="text" id="cmd-input" placeholder="Type a command, section, or theme name..." />
+      <input type="text" id="cmd-input" placeholder="Type a command, section, module, or theme name..." />
       <ul id="cmd-results"></ul>
     </div>
   </div>
 
   <main>
-    
     <section id="hero" class="section hero-section">
       <div class="hero-content">
         <div class="status-badge"><span class="pulse-dot"></span> <span id="availability-text">Open to Internships & Freelance</span></div>
@@ -75,7 +75,7 @@
         <p class="hero-desc" id="hero-bio">Building full-stack web applications, C++ logic engines, and interactive digital experiences.</p>
         <div class="hero-cta">
           <a href="#projects" class="btn-primary">Explore Projects</a>
-          <a href="assets/resume.pdf" target="_blank" class="btn-outline">Preview CV</a>
+          <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">Preview CV</a>
           <button id="copy-email-hero" class="btn-ghost">Copy Email</button>
         </div>
         <div class="social-bar" id="hero-socials"></div>
@@ -90,7 +90,8 @@
         </div>
       </div>
     </section>
-    <!-- ZONE C: About & Core Metrics (Modules 15–20) -->
+
+    <!-- ZONE C: About & Core Metrics -->
     <section id="about" class="section">
       <h2 class="section-title">01 // System Profile & Metrics</h2>
       <div class="about-grid">
@@ -119,9 +120,9 @@
       <div class="languages-bar" id="spoken-languages"></div>
     </section>
 
-    <!-- ZONE D: Skills & Tech Stack Matrix (Modules 21–27) -->
+    <!-- ZONE D: Skills Matrix + Interactive Skill Radar Chart -->
     <section id="skills" class="section">
-      <h2 class="section-title">02 // Technical Arsenal</h2>
+      <h2 class="section-title">02 // Technical Arsenal & Radar</h2>
       <div class="filter-bar" id="skill-filters">
         <button class="filter-btn active" data-cat="all">All Modules</button>
         <button class="filter-btn" data-cat="frontend">Frontend</button>
@@ -136,12 +137,27 @@
           <div class="orbit-container" id="tech-orbit"></div>
         </div>
       </div>
+
+      <!-- NEW MODULE: Interactive Skill Radar Chart -->
+      <div class="window-box radar-panel">
+        <div class="window-header">
+          <span>skill_radar_analytics.svg</span>
+          <span class="win-controls">_ □ ✕</span>
+        </div>
+        <div class="tab-bar" id="radar-mode-tabs">
+          <button class="tab-btn active" data-mode="radar">Radar Chart</button>
+          <button class="tab-btn" data-mode="bars">Bar Breakdown</button>
+        </div>
+        <div class="window-body" id="skill-radar-view"></div>
+      </div>
+
       <div class="soft-skills-bar" id="soft-skills"></div>
     </section>
 
-    <!-- ZONE E: Projects Showcase & Case Studies (Modules 28–35) -->
-      <!--  ///////////////////////////////////// -->
-          <div class="project-controls">
+    <!-- ZONE E: Projects Showcase, Case Studies & Side-by-Side Comparison -->
+    <section id="projects" class="section">
+      <h2 class="section-title">03 // Deployed Builds & Labs</h2>
+      <div class="project-controls">
         <div class="filter-bar" id="project-filters">
           <button class="filter-btn active" data-pcat="all">All</button>
           <button class="filter-btn" data-pcat="fullstack">Full-Stack</button>
@@ -151,26 +167,29 @@
         </div>
         <input type="text" id="project-search" class="search-input" placeholder="Search projects or tech tags..." />
       </div>
-
-      <!--  ///////////////////////////////////// -->
-    <section id="projects" class="section">
-      <h2 class="section-title">03 // Deployed Builds & Labs</h2>
-      <div class="project-controls">
-        <div class="filter-bar" id="project-filters">
-          <button class="filter-btn active" data-pcat="all">All</button>
-          <button class="filter-btn" data-pcat="fullstack">Full-Stack</button>
-          <button class="filter-btn" data-pcat="web">Web Apps</button>
-          <button class="filter-btn" data-pcat="systems">C++ & Logic</button>
-        </div>
-        <input type="text" id="project-search" class="search-input" placeholder="Search projects or tech tags..." />
-      </div>
       <div id="featured-project" class="featured-slot"></div>
       <div class="projects-grid" id="projects-grid"></div>
+
+      <!-- NEW MODULE: Side-by-Side Project Comparison -->
+      <div class="window-box" id="project-compare" style="margin-top:1.75rem;">
+        <div class="window-header">
+          <span>project_compare.diff</span>
+          <span class="win-controls">_ □ ✕</span>
+        </div>
+        <div class="window-body">
+          <div class="compare-controls">
+            <select id="compare-proj-a" class="studio-select" aria-label="Select first project to compare"></select>
+            <select id="compare-proj-b" class="studio-select" aria-label="Select second project to compare"></select>
+          </div>
+          <div id="project-compare-view"></div>
+        </div>
+      </div>
+
       <h3 class="subsection-title">Lab Experiments & In-Progress</h3>
       <div class="lab-mini-grid" id="lab-experiments"></div>
     </section>
 
-    <!-- ZONE F: Experience, Education & Proof (Modules 36–43) -->
+    <!-- ZONE F: Experience, Education & Proof -->
     <section id="experience" class="section">
       <h2 class="section-title">04 // Execution Log & Credentials</h2>
       <div class="exp-grid">
@@ -203,16 +222,112 @@
       </div>
     </section>
 
-    <!-- ZONE G: Interactive CLI, Scope Estimator & Contact (Modules 44–50) -->
+    <!-- ZONE G (NEW): Theme Studio & Live Code Playground -->
+    <section id="studio" class="section">
+      <h2 class="section-title">05 // Theme Studio & Code Playground</h2>
+      <div class="lab-grid">
+        <div class="window-box">
+          <div class="window-header">
+            <span>theme_studio.cpl</span>
+            <span class="win-controls">_ □ ✕</span>
+          </div>
+          <div class="window-body" id="theme-studio-body"></div>
+        </div>
+
+        <div class="window-box" id="playground">
+          <div class="window-header">
+            <span>code_playground.js — Live Sandbox</span>
+            <span class="win-controls">_ □ ✕</span>
+          </div>
+          <div class="window-body">
+            <div class="pg-toolbar">
+              <select id="pg-preset" class="studio-select" aria-label="Choose a code snippet"></select>
+              <button type="button" id="pg-run" class="btn-primary">▶ Run Code</button>
+              <button type="button" id="pg-copy" class="btn-outline">Copy</button>
+              <button type="button" id="pg-reset" class="btn-ghost">Reset</button>
+            </div>
+            <textarea id="pg-editor" class="pg-editor" spellcheck="false" aria-label="JavaScript code editor"></textarea>
+            <div class="pg-output-header">
+              <span>CONSOLE OUTPUT</span>
+              <button type="button" id="pg-clear" class="ai-mini-btn">Clear</button>
+            </div>
+            <div id="pg-output" class="pg-output"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONE H (NEW): Mini-Game Arcade & Achievement Tracker -->
+    <section id="arcade" class="section">
+      <h2 class="section-title">06 // Arcade & Achievements</h2>
+      <div class="lab-grid">
+        <div class="window-box">
+          <div class="window-header">
+            <span>arcade_os.exe</span>
+            <span class="win-controls">_ □ ✕</span>
+          </div>
+          <div class="tab-bar" id="arcade-tabs">
+            <button class="tab-btn active" data-game="snake">Retro Snake</button>
+            <button class="tab-btn" data-game="typing">Code Typing Test</button>
+          </div>
+          <div class="window-body">
+            <div id="game-snake-pane" class="snake-wrap">
+              <div class="snake-hud">
+                <span>Score: <strong id="snake-score" style="color:var(--accent-primary);">0</strong></span>
+                <span>Best: <strong id="snake-best" style="color:var(--accent-primary);">0</strong></span>
+                <button type="button" id="snake-start-btn" class="btn-primary">Start Game</button>
+              </div>
+              <canvas id="snake-canvas" width="300" height="300"></canvas>
+              <small id="snake-status" style="color:var(--text-muted);font-family:var(--font-mono);">Press Start Game to play</small>
+              <div class="snake-dpad" aria-label="Touch controls">
+                <span></span>
+                <button type="button" class="dpad-btn" data-dir="0,-1" aria-label="Up">▲</button>
+                <span></span>
+                <button type="button" class="dpad-btn" data-dir="-1,0" aria-label="Left">◄</button>
+                <button type="button" class="dpad-btn" data-dir="0,1" aria-label="Down">▼</button>
+                <button type="button" class="dpad-btn" data-dir="1,0" aria-label="Right">►</button>
+              </div>
+            </div>
+
+            <div id="game-typing-pane" class="hidden">
+              <div id="typing-prompt" class="typing-prompt"></div>
+              <input type="text" id="typing-input" class="typing-input" placeholder="Type the code snippet above..." autocomplete="off" spellcheck="false" />
+              <div class="snake-hud">
+                <span>WPM: <strong id="typing-wpm" style="color:var(--accent-primary);">0</strong></span>
+                <span>Accuracy: <strong id="typing-acc" style="color:var(--accent-primary);">100%</strong></span>
+                <button type="button" id="typing-next-btn" class="btn-outline">Next Snippet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="window-box" id="achievements">
+          <div class="window-header">
+            <span>achievements.dat</span>
+            <span class="win-controls">_ □ ✕</span>
+          </div>
+          <div class="window-body">
+            <div class="ach-header-row">
+              <span id="achievements-count">0 / 11 Unlocked</span>
+              <button type="button" id="reset-achievements-btn" class="btn-ghost" style="padding:0.25rem 0.6rem;font-size:0.75rem;">Reset</button>
+            </div>
+            <div class="ach-progress-bg"><div id="achievements-bar-fill" class="ach-progress-fill"></div></div>
+            <div id="achievements-grid" class="achievements-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONE I: Interactive CLI & Scope Estimator -->
     <section id="lab" class="section">
-      <h2 class="section-title">05 // Interactive Terminal & Estimator</h2>
+      <h2 class="section-title">07 // Interactive Terminal & Estimator</h2>
       <div class="lab-grid">
         <div class="window-box terminal-window">
           <div class="window-header"><span>sami_cli.exe — Type 'help'</span></div>
           <div class="terminal-output" id="terminal-output"></div>
           <div class="terminal-input-row">
             <span class="prompt">guest@sami-os:~$</span>
-            <input type="text" id="terminal-input" autocomplete="off" placeholder="help, about, projects, theme xp, clear..." />
+            <input type="text" id="terminal-input" autocomplete="off" placeholder="help, themes, theme vista, studio, arcade, coffee..." />
           </div>
         </div>
         <div class="window-box">
@@ -223,7 +338,7 @@
     </section>
 
     <section id="contact" class="section">
-      <h2 class="section-title">06 // Establish Connection</h2>
+      <h2 class="section-title">08 // Establish Connection</h2>
       <div class="contact-grid">
         <form id="contact-form" class="window-box">
           <div class="window-header"><span>send_message.exe</span></div>
@@ -243,7 +358,7 @@
     </section>
   </main>
 
-  <!-- Module 50: Multi-Column Footer + Diagnostics Trigger -->
+  <!-- Multi-Column Footer + Diagnostics Trigger -->
   <footer class="footer">
     <div class="footer-grid">
       <div><strong>SAMI.OS</strong><p>Engineered with modular architecture.</p></div>
@@ -263,8 +378,11 @@
   <div id="ai-orb" class="ai-orb" title="Ask Sami's AI Assistant"><span>AI</span></div>
   <div id="ai-chat-window" class="window-box ai-chat-window hidden">
     <div class="window-header">
-      <span>Sami AI Assistant v1.0</span>
-      <button id="close-ai-chat" class="win-close">✕</button>
+      <span>Sami AI Assistant v2.0</span>
+      <div class="ai-header-actions">
+        <button type="button" id="clear-ai-chat" class="ai-mini-btn" title="Clear chat">Clear</button>
+        <button type="button" id="close-ai-chat" class="win-close">✕</button>
+      </div>
     </div>
     <div class="ai-messages" id="ai-messages"></div>
     <div class="ai-quick-chips" id="ai-quick-chips"></div>

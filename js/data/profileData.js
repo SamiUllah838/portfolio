@@ -12,7 +12,7 @@ export const PROFILE = {
     'STEM Educator & C++/Python Coder'
   ],
   socials: [
-    { label: 'GitHub', url: 'https://github.com' },
+    { label: 'GitHub', url: 'https://github.com/SamiUllah838' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sami-ullah-248539439?utm_source=share_via&utm_content=profile&utm_medium=member_android' },
     { label: 'Flight Booking Live', url: 'https://samiullah838.github.io/flight-booking/' }
   ],
@@ -29,8 +29,8 @@ export const PROFILE = {
     academic: 'Pursuing BS Computer Science at University of Engineering & Technology, Peshawar (2026–Present). Completed HSSC Pre-Medical at Leeds College of Science & Arts (2023–2025) and SSC Science at Iqra Public School Shabqadar (2021–2023).'
   },
   kpis: [
-    { label: 'UI Modules Built', target: 50, suffix: '+' },
-    { label: 'Dynamic Themes', target: 15, suffix: '' },
+    { label: 'UI Modules Built', target: 54, suffix: '+', dynamic: 'modules' },
+    { label: 'Dynamic Themes', target: 29, suffix: '', dynamic: 'themes' },
     { label: 'Core Languages', target: 6, suffix: '' },
     { label: 'Certifications', target: 3, suffix: '' }
   ],

@@ -1,0 +1,132 @@
+/* Minimal & Editorial Themes */
+
+/* Warm Sepia (Aged Parchment & Terracotta Ink) */
+[data-theme="warm-sepia"] {
+  --bg-primary: #f4ecd8;
+  --bg-secondary: #ebe0c6;
+  --bg-card: #fbf6e9;
+  --text-primary: #3b2d1f;
+  --text-muted: #6e5842;
+  --accent-primary: #9a5b25;
+  --accent-secondary: #b45309;
+  --accent-text-on: #fffbf0;
+  --border-color: #d6c5a3;
+  --shadow-card: 0 6px 18px rgba(59, 45, 31, 0.09);
+  --win-header-bg: #e7d9ba;
+  --win-header-text: #3b2d1f;
+  --font-sans: Georgia, 'Times New Roman', serif;
+}
+
+/* Forest Paper (Botanical Sage & Pine Ink) */
+[data-theme="forest-paper"] {
+  --bg-primary: #eef2ea;
+  --bg-secondary: #e2e8db;
+  --bg-card: #f8faf5;
+  --text-primary: #1b2e22;
+  --text-muted: #4b6353;
+  --accent-primary: #2f6f4e;
+  --accent-secondary: #4d8b6b;
+  --accent-text-on: #f4fbf7;
+  --border-color: #c7d4be;
+  --shadow-card: 0 6px 18px rgba(27, 46, 34, 0.08);
+  --win-header-bg: #dbe4d4;
+  --win-header-text: #1b2e22;
+}
+
+/* Slate Daylight (Crisp Minimal Daylight Mode) */
+[data-theme="slate-daylight"] {
+  --bg-primary: #eef2f6;
+  --bg-secondary: #e2e8f0;
+  --bg-card: rgba(255, 255, 255, 0.94);
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --accent-primary: #2563eb;
+  --accent-secondary: #0ea5e9;
+  --accent-text-on: #ffffff;
+  --border-color: #cbd5e1;
+  --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.07);
+  --win-header-bg: linear-gradient(90deg, #e2e8f0, #f1f5f9);
+  --win-header-text: #1e293b;
+}
+
+/* Espresso (Roasted Dark Coffee & Warm Caramel) */
+[data-theme="espresso"] {
+  --bg-primary: #19120e;
+  --bg-secondary: #261c16;
+  --bg-card: rgba(38, 28, 22, 0.9);
+  --text-primary: #f3e9df;
+  --text-muted: #bfa995;
+  --accent-primary: #c68b59;
+  --accent-secondary: #e6b88a;
+  --accent-text-on: #19120e;
+  --border-color: rgba(198, 139, 89, 0.34);
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --win-header-bg: linear-gradient(90deg, #2e2119, #3b2a20);
+  --win-header-text: #e6b88a;
+}
+
+/* Developer / IDE Palettes */
+
+/* Dracula */
+[data-theme="dracula"] {
+  --bg-primary: #282a36;
+  --bg-secondary: #21222c;
+  --bg-card: rgba(40, 42, 54, 0.92);
+  --text-primary: #f8f8f2;
+  --text-muted: #a6b0d1;
+  --accent-primary: #bd93f9;
+  --accent-secondary: #ff79c6;
+  --accent-text-on: #1d1e26;
+  --border-color: rgba(189, 147, 249, 0.38);
+  --win-header-bg: #1e1f29;
+  --win-header-text: #ff79c6;
+  --win-close-bg: #ff5555;
+}
+
+/* Catppuccin Mocha */
+[data-theme="catppuccin-mocha"] {
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #181825;
+  --bg-card: rgba(30, 30, 46, 0.92);
+  --text-primary: #cdd6f4;
+  --text-muted: #a6adc8;
+  --accent-primary: #cba6f7;
+  --accent-secondary: #89b4fa;
+  --accent-text-on: #11111b;
+  --border-color: rgba(203, 166, 247, 0.34);
+  --win-header-bg: #11111b;
+  --win-header-text: #89b4fa;
+  --win-close-bg: #f38ba8;
+}
+
+/* Gruvbox Dark */
+[data-theme="gruvbox"] {
+  --bg-primary: #282828;
+  --bg-secondary: #1d2021;
+  --bg-card: rgba(44, 41, 39, 0.94);
+  --text-primary: #ebdbb2;
+  --text-muted: #bdae93;
+  --accent-primary: #fabd2f;
+  --accent-secondary: #fe8019;
+  --accent-text-on: #1d2021;
+  --border-color: rgba(250, 189, 47, 0.36);
+  --win-header-bg: #3c3836;
+  --win-header-text: #fabd2f;
+  --win-close-bg: #fb4934;
+}
+
+/* Tokyo Night */
+[data-theme="tokyo-night"] {
+  --bg-primary: #1a1b26;
+  --bg-secondary: #16161e;
+  --bg-card: rgba(26, 27, 38, 0.92);
+  --text-primary: #c0caf5;
+  --text-muted: #9aa5ce;
+  --accent-primary: #7aa2f7;
+  --accent-secondary: #bb9af7;
+  --accent-text-on: #15161e;
+  --border-color: rgba(122, 162, 247, 0.36);
+  --win-header-bg: #24283b;
+  --win-header-text: #7dcfff;
+  --win-close-bg: #f7768e;
+}

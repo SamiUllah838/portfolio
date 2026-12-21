@@ -5,9 +5,10 @@ export async function initGithubStats() {
   if (!container) return;
 
   const username = PROFILE.handle || 'SamiUllah838';
+  const profileUrl = `https://github.com/${username}`;
 
   try {
-    const res = await fetch(`https://github.com{username}`);
+    const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`);
     if (!res.ok) throw new Error('GitHub API rate limit or offline');
     const data = await res.json();
 
@@ -26,16 +27,16 @@ export async function initGithubStats() {
           <div style="font-size:0.78rem;color:var(--text-muted);">Following</div>
         </div>
       </div>
-      <a href="${data.html_url || `https://github.com{username}`}" target="_blank" class="btn-outline" style="width:100%;justify-content:center;">
+      <a href="${data.html_url || profileUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="width:100%;justify-content:center;">
         View @${username} on GitHub
       </a>
     `;
   } catch {
     container.innerHTML = `
       <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:0.75rem;">
-        Live telemetry cached for <strong>@${username}</strong>.
+        Live telemetry unavailable right now (offline or rate-limited) for <strong>@${username}</strong>.
       </p>
-      <a href="https://github.com{username}" target="_blank" class="btn-outline">Open GitHub Profile</a>
+      <a href="${profileUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="width:100%;justify-content:center;">Open GitHub Profile</a>
     `;
   }
 }

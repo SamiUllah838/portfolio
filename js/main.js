@@ -1,5 +1,10 @@
 import { PROFILE } from './data/profileData.js';
+import { THEMES } from './data/themesData.js';
 import { initThemeEngine } from './modules/themeEngine.js';
+import { initThemeStudio } from './modules/themeStudio.js';
+import { initCodePlayground } from './modules/codePlayground.js';
+import { initArcadeAndAchievements } from './modules/arcadeAchievements.js';
+import { initSkillRadarAndCompare } from './modules/skillRadarCompare.js';
 import { initAiOrb } from './modules/aiOrb.js';
 import { initCommandPalette, initTerminal } from './modules/commandPalette.js';
 import { initProjectGallery } from './modules/projectGallery.js';
@@ -13,6 +18,7 @@ function renderProfileSections() {
     const a = document.createElement('a');
     a.href = s.url;
     a.target = '_blank';
+    a.rel = 'noopener noreferrer';
     a.className = 'pill-tag';
     a.style.textDecoration = 'none';
     a.textContent = `↗ ${s.label}`;
@@ -41,10 +47,11 @@ function renderProfileSections() {
     });
   });
 
-  // KPIs & System Specs
+  // KPIs (Dynamic Theme Count) & System Specs
   const kpiBox = document.getElementById('kpi-counters');
   PROFILE.kpis.forEach(k => {
-    kpiBox.innerHTML += `<div class="kpi-card"><div class="kpi-num">${k.target}${k.suffix}</div><div style="font-size:0.8rem;color:var(--text-muted)">${k.label}</div></div>`;
+    const val = k.dynamic === 'themes' ? THEMES.length : k.target;
+    kpiBox.innerHTML += `<div class="kpi-card"><div class="kpi-num">${val}${k.suffix}</div><div style="font-size:0.8rem;color:var(--text-muted)">${k.label}</div></div>`;
   });
 
   const specsBox = document.getElementById('bento-highlights');
@@ -93,6 +100,7 @@ function renderProfileSections() {
     });
   });
 }
+
 function renderExperienceAndContact() {
   // Timeline
   const timelineBox = document.getElementById('timeline-list');
@@ -132,16 +140,16 @@ function renderExperienceAndContact() {
     faqBox.innerHTML += `<details style="margin-bottom:0.65rem;"><summary style="cursor:pointer;font-weight:600;font-size:0.88rem;">${f.q}</summary><p style="font-size:0.83rem;color:var(--text-muted);margin-top:0.3rem;">${f.a}</p></details>`;
   });
 
-  // Scope Estimator Calculator (Module 45)
+  // Scope Estimator Calculator
   const estBox = document.getElementById('scope-estimator');
   estBox.innerHTML = `
     <label style="display:block;font-size:0.85rem;margin-bottom:0.4rem;">Project Type:</label>
-    <select id="est-type" style="width:100%;padding:0.5rem;background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border-color);border-radius:4px;margin-bottom:0.75rem;">
+    <select id="est-type" class="studio-select" style="margin-bottom:0.75rem;">
       <option value="1">Landing Page / Portfolio (~1 Week)</option>
       <option value="2">Full-Stack Web App + Supabase (~2-3 Weeks)</option>
       <option value="3">2D Godot Prototype / C++ Tool (~2-4 Weeks)</option>
     </select>
-    <p id="est-result" style="font-family:var(--font-mono);color:var(--accent-primary);font-size:0.88rem;">Estimated Timeline: ~1 Week | Modular Delivery</p>
+    <p id="est-result" style="font-family:var(--font-mono);color:var(--accent-primary);font-size:0.88rem;">Estimated Timeline: ~1 Week | Responsive UI + Theme Engine</p>
   `;
   document.getElementById('est-type')?.addEventListener('change', (e) => {
     const labels = {
@@ -172,17 +180,32 @@ function renderExperienceAndContact() {
   });
 
   // Mobile Nav Toggle
+  const navLinks = document.getElementById('nav-links');
   document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
-    document.getElementById('nav-links')?.classList.toggle('open');
+    navLinks?.classList.toggle('open');
+  });
+  navLinks?.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Click backdrop to close modals
+  document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) backdrop.classList.add('hidden');
+    });
   });
 }
 
 // Master Boot Sequence
 document.addEventListener('DOMContentLoaded', () => {
+  initArcadeAndAchievements();
   initThemeEngine();
+  initThemeStudio();
   renderProfileSections();
   renderExperienceAndContact();
+  initSkillRadarAndCompare();
   initProjectGallery();
+  initCodePlayground();
   initCommandPalette();
   initTerminal();
   initAiOrb();

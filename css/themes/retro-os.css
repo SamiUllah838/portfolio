@@ -99,3 +99,123 @@
   border: 1px solid #004999;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 4px rgba(0, 0, 0, 0.2);
 }
+
+/* Windows Vista Aero (Translucent Aurora Glass & Glossy Chrome) */
+[data-theme="win-vista"] {
+  --bg-primary: #0b2238;
+  --bg-secondary: rgba(18, 49, 78, 0.85);
+  --bg-card: rgba(14, 41, 68, 0.72);
+  --text-primary: #f0f9ff;
+  --text-muted: #b6d8ee;
+  --accent-primary: #3ec7f3;
+  --accent-secondary: #10b981;
+  --accent-text-on: #041827;
+  --border-color: rgba(140, 224, 255, 0.45);
+  --border-width: 1px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --backdrop-blur: blur(18px);
+  --win-header-bg: linear-gradient(180deg, rgba(190, 232, 255, 0.38) 0%, rgba(45, 118, 168, 0.55) 48%, rgba(16, 62, 102, 0.82) 52%, rgba(28, 92, 138, 0.78) 100%);
+  --win-header-text: #ffffff;
+  --win-close-bg: linear-gradient(180deg, #f37d6b, #c0392b);
+  --font-sans: 'Segoe UI', Tahoma, Geneva, sans-serif;
+}
+
+[data-theme="win-vista"] body {
+  background: radial-gradient(circle at 20% 15%, #165e73 0%, transparent 45%),
+              radial-gradient(circle at 80% 25%, #1f6f54 0%, transparent 42%),
+              linear-gradient(135deg, #07192b 0%, #0d3252 55%, #071c2e 100%);
+  background-attachment: fixed;
+}
+
+[data-theme="win-vista"] .navbar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(12, 34, 56, 0.82) 50%, rgba(4, 15, 28, 0.92) 100%);
+  border-bottom: 1px solid rgba(140, 224, 255, 0.45);
+}
+
+[data-theme="win-vista"] .window-header {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+/* Ubuntu Ambiance (Warm Aubergine, Charcoal Chrome & Canonical Orange) */
+[data-theme="ubuntu-ambiance"] {
+  --bg-primary: #300a24;
+  --bg-secondary: #2c2927;
+  --bg-card: rgba(45, 42, 39, 0.92);
+  --text-primary: #f6f5f4;
+  --text-muted: #c8c2be;
+  --accent-primary: #dd4814;
+  --accent-secondary: #772953;
+  --accent-text-on: #ffffff;
+  --border-color: #5e5650;
+  --border-width: 1px;
+  --radius-sm: 5px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.48);
+  --backdrop-blur: blur(8px);
+  --win-header-bg: linear-gradient(180deg, #595550 0%, #3d3a36 100%);
+  --win-header-text: #f3f0ec;
+  --win-close-bg: #e95420;
+  --win-close-text: #ffffff;
+  --font-sans: 'Ubuntu', 'Segoe UI', system-ui, sans-serif;
+}
+
+[data-theme="ubuntu-ambiance"] body {
+  background: radial-gradient(circle at 80% 10%, rgba(221, 72, 20, 0.24) 0%, transparent 45%),
+              linear-gradient(135deg, #2c001e 0%, #4d193d 55%, #300a24 100%);
+  background-attachment: fixed;
+}
+
+[data-theme="ubuntu-ambiance"] .navbar {
+  background: linear-gradient(180deg, #3c3935 0%, #24211e 100%);
+  border-bottom: 1px solid #dd4814;
+}
+
+/* DOS Amber CRT (Phosphor Amber on Deep Black with Subtle Scanlines) */
+[data-theme="dos-amber"] {
+  --bg-primary: #0b0600;
+  --bg-secondary: #180d00;
+  --bg-card: rgba(18, 10, 0, 0.96);
+  --text-primary: #ffbe44;
+  --text-muted: #c98212;
+  --accent-primary: #ffb000;
+  --accent-secondary: #ff7b00;
+  --accent-text-on: #0b0600;
+  --border-color: rgba(255, 176, 0, 0.65);
+  --border-width: 1px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --shadow-card: 0 0 18px rgba(255, 176, 0, 0.16);
+  --backdrop-blur: none;
+  --win-header-bg: #ffb000;
+  --win-header-text: #0b0600;
+  --win-close-bg: #0b0600;
+  --win-close-text: #ffb000;
+  --font-sans: 'JetBrains Mono', 'Courier New', Consolas, monospace;
+  --font-mono: 'JetBrains Mono', 'Courier New', Consolas, monospace;
+}
+
+[data-theme="dos-amber"] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 176, 0, 0.03) 0px,
+    rgba(255, 176, 0, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+[data-theme="dos-amber"] .hero-title,
+[data-theme="dos-amber"] .section-title,
+[data-theme="dos-amber"] .kpi-num {
+  text-shadow: 0 0 10px rgba(255, 176, 0, 0.45);
+}

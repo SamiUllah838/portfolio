@@ -11,25 +11,42 @@ export function initProjectGallery() {
   let activeCat = 'all';
   let searchQuery = '';
 
+  const escapeHtml = (str = '') =>
+    String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+  const isInternalUrl = (url = '') => url.startsWith('#');
+
   const openCaseStudy = (proj) => {
+    const liveAttrs = isInternalUrl(proj.liveUrl) ? '' : 'target="_blank" rel="noopener noreferrer"';
     modalBody.innerHTML = `
       <div class="window-header">
         <span>case_study_${proj.id}.md</span>
         <button id="close-proj-modal" class="win-close">✕</button>
       </div>
       <div class="window-body">
-        <h3 style="margin-bottom:0.5rem;">${proj.title}</h3>
-        <p style="color:var(--text-muted);margin-bottom:0.75rem;">${proj.summary}</p>
-        <p style="margin-bottom:0.75rem;"><strong>Architecture:</strong> ${proj.architecture}</p>
-        <pre style="background:var(--bg-secondary);padding:0.85rem;border-radius:6px;overflow-x:auto;font-family:var(--font-mono);font-size:0.82rem;margin-bottom:1rem;"><code>${proj.snippet}</code></pre>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+          <h3>${escapeHtml(proj.title)}</h3>
+          <span class="badge">${escapeHtml(proj.status || proj.category.toUpperCase())}</span>
+        </div>
+        <p style="color:var(--text-muted);margin-bottom:0.75rem;">${escapeHtml(proj.summary)}</p>
+        <p style="margin-bottom:0.75rem;"><strong>Architecture:</strong> ${escapeHtml(proj.architecture)}</p>
+        ${proj.highlights?.length ? `<ul style="margin:0 0 0.85rem 1.25rem;color:var(--text-muted);font-size:0.88rem;">${proj.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul>` : ''}
+        <pre style="background:var(--bg-secondary);padding:0.85rem;border-radius:6px;overflow-x:auto;font-family:var(--font-mono);font-size:0.82rem;margin-bottom:1rem;border:1px solid var(--border-color);"><code>${escapeHtml(proj.snippet)}</code></pre>
         <div class="hero-cta">
-          <a href="${proj.liveUrl}" target="_blank" class="btn-primary">Live Demo</a>
-          <a href="${proj.repoUrl}" target="_blank" class="btn-outline">GitHub Repo</a>
+          <a href="${proj.liveUrl}" ${liveAttrs} class="btn-primary modal-live-link">Live Demo</a>
+          <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub Repo</a>
         </div>
       </div>
     `;
     modal.classList.remove('hidden');
     document.getElementById('close-proj-modal')?.addEventListener('click', () => modal.classList.add('hidden'));
+    if (isInternalUrl(proj.liveUrl)) {
+      modalBody.querySelector('.modal-live-link')?.addEventListener('click', () => modal.classList.add('hidden'));
+    }
+    window.dispatchEvent(new CustomEvent('sami:achievement', { detail: { id: 'project-inspector' } }));
   };
 
   const renderCard = (proj, isFeatured = false) => {
@@ -46,8 +63,8 @@ export function initProjectGallery() {
         <div class="tag-row">${proj.tech.map(t => `<span class="tech-pill">${t}</span>`).join('')}</div>
         <div class="hero-cta" style="margin-bottom:0;">
           <button class="btn-primary inspect-btn">Inspect Architecture</button>
-          <a href="${proj.liveUrl}" target="_blank" class="btn-outline">Live</a>
-          <a href="${proj.repoUrl}" target="_blank" class="btn-ghost">Code</a>
+          <a href="${proj.liveUrl}" ${isInternalUrl(proj.liveUrl) ? '' : 'target="_blank" rel="noopener noreferrer"'} class="btn-outline">Live</a>
+          <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost">Code</a>
         </div>
       </div>
     `;

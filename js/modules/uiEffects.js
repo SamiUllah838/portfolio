@@ -1,4 +1,6 @@
 import { PROFILE } from '../data/profileData.js';
+import { THEMES } from '../data/themesData.js';
+import { getStudioCanvasMode } from './themeStudio.js';
 
 export function showToast(msg) {
   const toast = document.getElementById('toast');
@@ -6,7 +8,7 @@ export function showToast(msg) {
   toast.textContent = msg;
   toast.classList.remove('hidden');
   clearTimeout(toast._timer);
-  toast._timer = setTimeout(() => toast.classList.add('hidden'), 2400);
+  toast._timer = setTimeout(() => toast.classList.add('hidden'), 2600);
 }
 
 export function initUiEffects() {
@@ -35,6 +37,7 @@ export function initUiEffects() {
   // 3. 3D Tilt Hero ID Card
   const card = document.getElementById('hero-id-card');
   card?.addEventListener('mousemove', (e) => {
+    if (document.body.classList.contains('reduced-motion')) return;
     const r = card.getBoundingClientRect();
     const x = ((e.clientX - r.left) / r.width - 0.5) * 14;
     const y = ((e.clientY - r.top) / r.height - 0.5) * -14;
@@ -66,18 +69,29 @@ export function initUiEffects() {
   };
   updateClock();
   setInterval(updateClock, 1000);
-  // 6. Ambient Particle Canvas (Adapts to active CSS --accent-primary)
+
+  // 6. Adaptive Ambient Canvas (Particles / Constellation / Matrix Rain / Cyber Grid / Off)
   const canvas = document.getElementById('bg-canvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
+    let mode = getStudioCanvasMode();
+    let cols = 0;
+    let drops = [];
+
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      cols = Math.max(1, Math.floor(canvas.width / 18));
+      drops = Array.from({ length: cols }, () => Math.random() * 40);
     };
     resize();
     window.addEventListener('resize', resize);
 
-    const dots = Array.from({ length: 42 }, () => ({
+    window.addEventListener('sami:studioupdate', (e) => {
+      if (e.detail?.canvasMode) mode = e.detail.canvasMode;
+    });
+
+    const dots = Array.from({ length: 48 }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
       vx: (Math.random() - 0.5) * 0.45,
@@ -86,42 +100,113 @@ export function initUiEffects() {
     }));
 
     const renderCanvas = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim() || '#00f5d4';
-      ctx.fillStyle = accent;
-      ctx.globalAlpha = 0.45;
+      const reduced = document.body.classList.contains('reduced-motion');
+      if (mode === 'off') {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        requestAnimationFrame(renderCanvas);
+        return;
+      }
 
-      dots.forEach(d => {
-        d.x += d.vx;
-        d.y += d.vy;
-        if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
-        if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim() || '#00f5d4';
+
+      if (mode === 'matrix') {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = accent;
+        ctx.globalAlpha = 0.38;
+        ctx.font = '14px monospace';
+        const chars = '01SAMIOS{}[]<>/*#';
+        for (let i = 0; i < drops.length; i++) {
+          const ch = chars[Math.floor(Math.random() * chars.length)];
+          ctx.fillText(ch, i * 18, drops[i] * 18);
+          if (!reduced) {
+            if (drops[i] * 18 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i] += 0.65;
+          }
+        }
+        ctx.globalAlpha = 1;
+      } else if (mode === 'grid') {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = accent;
+        ctx.globalAlpha = 0.09;
+        ctx.lineWidth = 1;
+        const step = 48;
+        for (let x = 0; x < canvas.width; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, canvas.height);
+          ctx.stroke();
+        }
+        for (let y = 0; y < canvas.height; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(canvas.width, y);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = accent;
+        ctx.strokeStyle = accent;
+
+        dots.forEach((d, idx) => {
+          if (!reduced) {
+            d.x += d.vx;
+            d.y += d.vy;
+            if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+            if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+          }
+          ctx.globalAlpha = 0.42;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (mode === 'constellation') {
+            for (let j = idx + 1; j < dots.length; j++) {
+              const o = dots[j];
+              const dist = Math.hypot(d.x - o.x, d.y - o.y);
+              if (dist < 130) {
+                ctx.globalAlpha = (1 - dist / 130) * 0.16;
+                ctx.beginPath();
+                ctx.moveTo(d.x, d.y);
+                ctx.lineTo(o.x, o.y);
+                ctx.stroke();
+              }
+            }
+          }
+        });
+        ctx.globalAlpha = 1;
+      }
       requestAnimationFrame(renderCanvas);
     };
     renderCanvas();
   }
 
-  // 7. System Diagnostics Modal (Module 49)
+  // 7. System Diagnostics Modal (Dynamic Counts)
   const diagBtn = document.getElementById('diag-btn');
   const diagModal = document.getElementById('diag-modal');
   const diagBody = document.getElementById('diag-modal-body');
 
   diagBtn?.addEventListener('click', () => {
-    const theme = document.documentElement.getAttribute('data-theme');
+    const themeId = document.documentElement.getAttribute('data-theme');
+    const themeMeta = THEMES.find(t => t.id === themeId);
+    const achCount = (() => {
+      try { return JSON.parse(localStorage.getItem('sami-os-achievements') || '[]').length; } catch { return 0; }
+    })();
+
     diagBody.innerHTML = `
       <div class="window-header">
         <span>system_diagnostics.exe</span>
         <button id="close-diag" class="win-close">✕</button>
       </div>
       <div class="window-body" style="font-family:var(--font-mono);font-size:0.85rem;display:grid;gap:0.5rem;">
-        <p><strong>Active Theme:</strong> ${theme}</p>
+        <p><strong>Active Theme:</strong> ${themeMeta?.name || themeId} (${themeMeta?.category || 'custom'})</p>
+        <p><strong>Installed Themes:</strong> ${THEMES.length} across 4 categories</p>
+        <p><strong>Canvas Mode:</strong> ${getStudioCanvasMode()}</p>
+        <p><strong>Achievements Unlocked:</strong> ${achCount}</p>
         <p><strong>Viewport:</strong> ${window.innerWidth} x ${window.innerHeight}px</p>
-        <p><strong>Active Modules:</strong> 50 / 50 Loaded</p>
         <p><strong>Engine:</strong> Vanilla ES6 + CSS Custom Properties</p>
+        <p><strong>AI Endpoint:</strong> /api/chat (Gemini REST + local KB fallback)</p>
       </div>
     `;
     diagModal.classList.remove('hidden');
