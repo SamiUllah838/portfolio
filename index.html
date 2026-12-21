@@ -75,7 +75,7 @@
         <p class="hero-desc" id="hero-bio">Building full-stack web applications, C++ logic engines, and interactive digital experiences.</p>
         <div class="hero-cta">
           <a href="#projects" class="btn-primary">Explore Projects</a>
-          <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">Preview CV</a>
+          <a href="assets/Sami_Ullah_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">Preview CV</a>
           <button id="copy-email-hero" class="btn-ghost">Copy Email</button>
         </div>
         <div class="social-bar" id="hero-socials"></div>
@@ -340,13 +340,19 @@
     <section id="contact" class="section">
       <h2 class="section-title">08 // Establish Connection</h2>
       <div class="contact-grid">
-        <form id="contact-form" class="window-box">
+        <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="window-box">
           <div class="window-header"><span>send_message.exe</span></div>
           <div class="window-body form-stack">
-            <input type="text" id="contact-name" placeholder="Your Name" required />
-            <input type="email" id="contact-email" placeholder="Your Email" required />
-            <textarea id="contact-msg" rows="4" placeholder="Project details or message..." required></textarea>
-            <button type="submit" class="btn-primary">Transmit Message</button>
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" name="subject" value="New Portfolio Message via %{formName} (%{submissionId})" />
+            <p class="hidden"><label>Don't fill this out: <input name="bot-field" /></label></p>
+            <input type="text" id="contact-name" name="name" placeholder="Your Name" required />
+            <input type="email" id="contact-email" name="email" placeholder="Your Email" required />
+            <textarea id="contact-msg" name="message" rows="4" placeholder="Project details or message..." required></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+              <button type="submit" id="contact-submit-btn" class="btn-primary">Transmit Message</button>
+              <a href="mailto:samiullah.838u@gmail.com?subject=Portfolio%20Inquiry" class="btn-outline">Open Email App</a>
+            </div>
             <p id="form-status" class="form-status"></p>
           </div>
         </form>

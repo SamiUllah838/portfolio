@@ -160,23 +160,66 @@ function renderExperienceAndContact() {
     document.getElementById('est-result').textContent = labels[e.target.value];
   });
 
-  // Contact Info & Form
+  // Contact Info & Form (Netlify Forms AJAX + mailto fallback)
+  const cleanPhone = (PROFILE.phone || '').replace(/[^\d+]/g, '');
   document.getElementById('contact-info-box').innerHTML = `
     <p style="margin-bottom:0.6rem;"><strong>Location:</strong> ${PROFILE.location}</p>
-    <p style="margin-bottom:0.6rem;"><strong>Email:</strong> ${PROFILE.email}</p>
+    <p style="margin-bottom:0.6rem;"><strong>Email:</strong> <a href="mailto:${PROFILE.email}" style="color:var(--accent-primary);">${PROFILE.email}</a></p>
+    <p style="margin-bottom:0.6rem;"><strong>Phone / WhatsApp:</strong> <a href="tel:${cleanPhone}" style="color:var(--accent-primary);">${PROFILE.phone}</a></p>
     <p style="margin-bottom:1rem;"><strong>Status:</strong> ${PROFILE.availability}</p>
-    <button id="copy-email-btn" class="btn-outline">Copy Email Address</button>
+    <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+      <a href="mailto:${PROFILE.email}?subject=Portfolio%20Inquiry" class="btn-primary">Send Email Directly</a>
+      <button type="button" id="copy-email-btn" class="btn-outline">Copy Email Address</button>
+    </div>
   `;
   document.getElementById('copy-email-btn')?.addEventListener('click', () => {
     navigator.clipboard?.writeText(PROFILE.email);
     showToast(`Copied: ${PROFILE.email}`);
   });
 
-  document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+  document.getElementById('contact-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    document.getElementById('form-status').textContent = '✓ Message transmitted! Sami will respond shortly.';
-    showToast('Message sent!');
-    e.target.reset();
+    const form = e.target;
+    const statusEl = document.getElementById('form-status');
+    const submitBtn = document.getElementById('contact-submit-btn');
+    const name = form.querySelector('#contact-name')?.value.trim() || '';
+    const email = form.querySelector('#contact-email')?.value.trim() || '';
+    const message = form.querySelector('#contact-msg')?.value.trim() || '';
+
+    const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(`Portfolio Message from ${name || 'Visitor'}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Transmitting...';
+    }
+    if (statusEl) statusEl.textContent = 'Sending message...';
+
+    try {
+      const encoded = new URLSearchParams(new FormData(form)).toString();
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encoded
+      });
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      if (statusEl) {
+        statusEl.textContent = '✓ Message transmitted! Sami will receive it via Netlify Forms and respond shortly.';
+      }
+      showToast('Message transmitted!');
+      form.reset();
+    } catch {
+      if (statusEl) {
+        statusEl.innerHTML = `Could not submit automatically here (enable Netlify Form detection or use email). <a href="${mailtoUrl}" style="color:var(--accent-primary);text-decoration:underline;">Send via your Email App →</a>`;
+      }
+      showToast('Click "Send via your Email App" to email directly.');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Transmit Message';
+      }
+    }
   });
 
   // Mobile Nav Toggle

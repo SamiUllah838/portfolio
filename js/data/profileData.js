@@ -14,7 +14,7 @@ export const PROFILE = {
   socials: [
     { label: 'GitHub', url: 'https://github.com/SamiUllah838' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sami-ullah-248539439?utm_source=share_via&utm_content=profile&utm_medium=member_android' },
-    { label: 'Flight Booking Live', url: 'https://samiullah838.github.io/flight-booking/' }
+    { label: 'Flight Booking Live', url: 'https://fareglide.netlify.app/' }
   ],
   idCard: [
     { key: 'USER', val: 'Sami Ullah' },

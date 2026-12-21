@@ -132,14 +132,14 @@ export function initAiOrb() {
       return `Reference: Dr. Akhtar Ali (Director, MIMS School & College) — commended Sami's classroom leadership, STEM instruction, and administrative organization.`;
     }
     if (q.includes('cv') || q.includes('resume')) {
-      return `You can preview or download Sami's CV directly from the Hero section ("Preview CV" button -> assets/resume.pdf).`;
+      return `You can preview or download Sami's CV directly from the Hero section ("Preview CV" button -> assets/Sami_Ullah_CV.pdf).`;
     }
     if (q.includes('godot') || q.includes('isometric') || q.includes('your game') || q.includes('game dev')) {
       return `Sami is building a 2D Isometric Game in Godot Engine using GDScript, Y-sorted tilemaps, state-machine logic, and custom diagonal vector movement.`;
     }
     if (q.includes('your project') || q.includes('projects') || q.includes('flight') || q.includes('portfolio')) {
       const list = PROJECTS.map(p => p.title).join(' • ');
-      return `Featured live project: Flight Booking System (https://samiullah838.github.io/flight-booking/). All projects: ${list}.`;
+      return `Featured live project: Flight Booking System (https://fareglide.netlify.app/). All projects: ${list}.`;
     }
     if (q.includes('your skill') || q.includes('skills') || q.includes('tech stack') || q.includes('languages')) {
       return `Technical skills: C++, Python, JavaScript (ES6+), HTML5, CSS3, Basic Java, Supabase/SQL, Git/GitHub Pages, and Godot (GDScript). Spoken languages: ${PROFILE.spokenLanguages.join(', ')}.`;

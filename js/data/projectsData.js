@@ -11,7 +11,7 @@ export const PROJECTS = [
     summary: 'Interactive seat-reservation web app featuring real-time Total/Booked/Available seat counters, First Class & Economy seat maps, multi-passenger booking, and ticket search/cancellation by Booking ID.',
     architecture: 'Vanilla JavaScript frontend with modular search/cancel handlers connected to a Supabase PostgreSQL backend and deployed live on GitHub Pages.',
     tech: ['JavaScript', 'HTML5/CSS3', 'Supabase', 'PostgreSQL', 'GitHub Pages'],
-    liveUrl: 'https://samiullah838.github.io/flight-booking/',
+    liveUrl: 'https://fareglide.netlify.app/',
     repoUrl: 'https://github.com/SamiUllah838',
     snippet: `// Search & Cancel Ticket by Booking ID + Passenger Name
 const { data, error } = await supabase
